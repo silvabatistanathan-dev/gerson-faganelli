@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerson Faganelli</title>
+<meta name="claude:search" content="Site de uma página para um quiropraxista, fisioterapeuta e personal trainer em São Paulo. O visitante conhece o método, as áreas de atuação, a formação e as avaliações de pacientes, e agenda pelo WhatsApp. Visual escuro e dourado com serifada grande, animações no scroll e uma coluna vertebral que acende. Landing page de clínica de saúde, estilo site premiado.">
+
+<meta name="description" content="Quiropraxia, fisioterapia e treinamento integrado em São Paulo. Gerson Faganelli — da dor ao movimento.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<style>
+  :root{
+    --espresso:#15110d;
+    --espresso-2:#1f1913;
+    --espresso-3:#2a221a;
+    --bone:#f3eee6;
+    --sand:#e6dccd;
+    --sand-2:#d9ccb8;
+    --ink:#1d1915;
+    --mute-l:#6f655a;
+    --mute-d:#a99e8f;
+    --gold:#b8925a;
+    --gold-lt:#dcc08f;
+    --gold-dk:#8a6a3a;
+    --line-d:rgba(243,238,230,.12);
+    --line-l:rgba(29,25,21,.12);
+    --serif:'Newsreader','Iowan Old Style',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --gut:max(18px,5vw);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--espresso);color:var(--bone);
+    font-family:var(--sans);font-size:16.5px;line-height:1.6;font-weight:400;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  ::selection{background:var(--gold);color:var(--espresso);}
+  :focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px;border-radius:6px;}
+
+  .sec{padding-inline:var(--gut);position:relative;}
+  .wrap{max-width:1240px;margin-inline:auto;}
+  .eyebrow{
+    font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.22em;
+    text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6;}
+  .serif{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;}
+  em{font-style:italic;}
+  .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;}
+  .line > span{display:inline-block;will-change:transform;}
+
+  /* ---------- loader ---------- */
+  #loader{display:none;}
+  .js #loader{
+    position:fixed;inset:0;z-index:100;background:var(--espresso);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  }
+  #loader .mono{font-family:var(--serif);font-style:italic;font-weight:300;font-size:64px;color:var(--gold-lt);line-height:1;letter-spacing:-.04em;}
+  #loader .bar{width:140px;height:1px;background:var(--line-d);overflow:hidden;}
+  #loader .bar i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;}
+  #loader small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute-d);}
+
+  /* ---------- progress + cursor ---------- */
+  .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:60;}
+  .cursor{
+    position:fixed;top:0;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+    background:var(--gold-lt);pointer-events:none;z-index:90;mix-blend-mode:difference;
+    transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease);display:none;
+  }
+  .cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;}
+  @media (pointer:fine){ .has-cursor .cursor{display:block;} }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:fixed;z-index:50;left:50%;transform:translateX(-50%);
+    top:calc(env(safe-area-inset-top,0px) + 14px);
+    width:min(1240px, calc(100% - 2 * var(--gut)));
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:8px 8px 8px 18px;border-radius:999px;
+    background:rgba(21,17,13,.58);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+    border:1px solid var(--line-d);transition:transform .6s var(--ease),opacity .4s;
+  }
+  .nav.hide{transform:translate(-50%,-140%);}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;color:var(--gold-lt);line-height:1;letter-spacing:-.04em;}
+  .brand span{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);font-weight:500;}
+  .nav ul{display:none;list-style:none;margin:0;padding:0;gap:4px;}
+  .nav ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--mute-d);transition:color .3s,background .3s;}
+  .nav ul a:hover{color:var(--bone);background:rgba(243,238,230,.06);}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    background:var(--gold-lt);color:var(--espresso);font-weight:600;font-size:14px;
+    padding:11px 18px;border-radius:999px;white-space:nowrap;
+  }
+  .pill svg{flex:none;}
+  @media (min-width:900px){ .nav ul{display:flex;} }
+  @media (max-width:420px){ .brand span{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 112px);padding-bottom:40px;overflow:hidden;}
+  .hero::before{
+    content:"";position:absolute;width:780px;height:780px;right:-260px;top:-160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(184,146,90,.22),transparent 65%);pointer-events:none;
+  }
+  .hero-grid{display:grid;gap:44px;align-items:end;position:relative;}
+  .hero .eyebrow{color:var(--gold-lt);}
+  @media (max-width:600px){ .hide-sm{display:none;} }
+  .hero h1{
+    font-family:var(--serif);font-weight:300;letter-spacing:-.035em;line-height:.92;
+    font-size:clamp(58px,15vw,150px);margin:22px 0 0;color:var(--bone);
+  }
+  .hero h1 em{color:var(--gold-lt);font-weight:300;}
+  .hero .lede{max-width:44ch;margin:26px 0 0;color:var(--mute-d);font-size:17.5px;line-height:1.6;}
+  .hero .lede strong{color:var(--bone);font-weight:500;}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;
+    padding:16px 24px;border-radius:999px;transition:background .35s,color .35s,border-color .35s;
+  }
+  .btn-gold{background:var(--gold-lt);color:var(--espresso);}
+  .btn-gold:hover{background:var(--bone);}
+  .btn-line{border:1px solid var(--line-d);color:var(--bone);}
+  .btn-line:hover{border-color:var(--gold-lt);color:var(--gold-lt);}
+  .btn .arr{display:inline-block;transition:transform .4s var(--ease);}
+  .btn:hover .arr{transform:translateX(4px);}
+
+  .hero-photo{position:relative;width:min(100%,430px);justify-self:center;}
+  .frame{
+    position:relative;overflow:hidden;border-radius:220px 220px 28px 28px;
+    aspect-ratio:398/520;background:var(--espresso-3);
+  }
+  .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:center top;filter:saturate(.9) contrast(1.03);}
+  .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(21,17,13,.55));}
+  .chip{
+    position:absolute;z-index:2;display:flex;align-items:center;gap:12px;
+    padding:12px 16px;border-radius:18px;
+    background:rgba(31,25,19,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(243,238,230,.16);
+  }
+  .chip .big{font-family:var(--serif);font-size:30px;line-height:1;color:var(--gold-lt);font-weight:400;letter-spacing:-.02em;}
+  .chip small{display:block;font-size:12px;line-height:1.35;color:var(--bone);}
+  .chip small i{font-style:normal;color:var(--gold-lt);letter-spacing:2px;}
+  .chip-a{left:-12px;bottom:72px;}
+  .chip-b{right:-10px;top:42%;padding:10px 14px;}
+  .chip-b small{color:var(--mute-d);}
+  .chip-b small b{color:var(--bone);font-weight:500;}
+  .badge{
+    position:absolute;z-index:3;right:-6px;bottom:-26px;width:112px;height:112px;border-radius:50%;
+    display:grid;place-items:center;background:var(--gold-lt);color:var(--espresso);text-decoration:none;
+  }
+  .badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite;}
+  .badge .ic{position:relative;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  @media (min-width:900px){
+    .hero{padding-top:150px;padding-bottom:70px;}
+    .hero-grid{grid-template-columns:1.2fr .8fr;gap:60px;}
+    .chip-a{left:-48px;}
+    .chip-b{right:-36px;}
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee{overflow:hidden;padding-block:26px;border-block:1px solid var(--line-d);white-space:nowrap;}
+  .marquee .track{display:inline-flex;will-change:transform;}
+  .marquee span{
+    font-family:var(--serif);font-weight:300;font-size:clamp(44px,9vw,104px);line-height:1;
+    letter-spacing:-.03em;color:var(--bone);padding-right:.5em;display:inline-flex;align-items:center;gap:.5em;
+  }
+  .marquee span em{color:var(--gold-lt);}
+  .marquee span::after{content:"✦";font-size:.32em;color:var(--gold);}
+  .marquee.light{border-color:var(--line-l);background:var(--bone);}
+  .marquee.light span{color:var(--ink);}
+  .marquee.light span em{color:var(--gold-dk);}
+
+  /* ---------- light sections ---------- */
+  .light-sec{background:var(--bone);color:var(--ink);}
+  .light-sec .eyebrow{color:var(--gold-dk);}
+
+  .manifesto{padding-block:110px 90px;}
+  .manifesto p.big{
+    font-family:var(--serif);font-weight:300;letter-spacing:-.025em;line-height:1.12;
+    font-size:clamp(32px,6.2vw,72px);margin:26px 0 0;max-width:20ch;text-wrap:balance;
+  }
+  .manifesto p.big em{color:var(--gold-dk);}
+  .manifesto .w{display:inline;}
+  .manifesto .who{display:flex;align-items:center;gap:16px;margin-top:40px;}
+  .manifesto .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 18%;}
+  .manifesto .who b{display:block;font-weight:600;font-size:15px;}
+  .manifesto .who span{font-size:13.5px;color:var(--mute-l);}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-l);margin-top:80px;border-block:1px solid var(--line-l);}
+  .stat{background:var(--bone);padding:28px 4px 26px;}
+  .stat .n{font-family:var(--serif);font-weight:300;font-size:clamp(48px,9vw,84px);line-height:1;letter-spacing:-.04em;color:var(--ink);}
+  .stat .n sup{font-size:.4em;color:var(--gold-dk);vertical-align:top;margin-left:2px;}
+  .stat p{margin:10px 0 0;font-size:14px;color:var(--mute-l);max-width:22ch;line-height:1.45;}
+  .stat:nth-child(odd){padding-right:16px;}
+  .stat:nth-child(even){padding-left:16px;}
+  @media (min-width:900px){
+    .stats{grid-template-columns:repeat(4,1fr);}
+    .stat{padding:34px 24px 30px!important;}
+    .stat:first-child{padding-left:0!important;}
+  }
+
+  /* ---------- método: stacking cards ---------- */
+  .method{padding-block:20px 120px;}
+  .sec-head{display:grid;gap:18px;margin-bottom:46px;}
+  .sec-head h2{
+    font-family:var(--serif);font-weight:300;letter-spacing:-.03em;line-height:1;
+    font-size:clamp(42px,8.4vw,96px);margin:0;text-wrap:balance;
+  }
+  .sec-head h2 em{color:var(--gold-dk);}
+  .sec-head p{margin:0;max-width:46ch;color:var(--mute-l);font-size:17px;}
+  @media (min-width:900px){ .sec-head{grid-template-columns:1.3fr .7fr;align-items:end;} }
+
+  .stack{display:grid;gap:18px;}
+  .card{
+    position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);
+    border-radius:32px;padding:34px 28px;min-height:340px;
+    display:grid;grid-template-rows:auto 1fr auto;gap:24px;transform-origin:center top;
+    box-shadow:0 -12px 40px -20px rgba(21,17,13,.25);
+  }
+  .card:nth-child(1){background:var(--espresso);color:var(--bone);}
+  .card:nth-child(2){background:var(--sand);color:var(--ink);top:calc(env(safe-area-inset-top,0px) + 112px);}
+  .card:nth-child(3){background:var(--espresso-2);color:var(--bone);top:calc(env(safe-area-inset-top,0px) + 128px);}
+  .card:nth-child(4){background:var(--gold-lt);color:var(--espresso);top:calc(env(safe-area-inset-top,0px) + 144px);}
+  .card .top{display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .card .tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;opacity:.7;}
+  .card .icon{width:56px;height:56px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;opacity:.85;}
+  .card h3{font-family:var(--serif);font-weight:300;font-size:clamp(38px,7.4vw,76px);line-height:1;letter-spacing:-.035em;margin:0;align-self:end;}
+  .card h3 em{opacity:.75;}
+  .card p{margin:0;max-width:40ch;font-size:16.5px;opacity:.8;}
+  @media (min-width:900px){
+    .card{padding:48px 52px;min-height:400px;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:60px;}
+    .card .top{grid-column:1 / -1;}
+    .card p{align-self:end;justify-self:end;}
+  }
+
+  /* ---------- áreas + coluna ---------- */
+  .areas{padding-block:120px 100px;background:var(--espresso);}
+  .areas .sec-head h2 em{color:var(--gold-lt);}
+  .areas .sec-head p{color:var(--mute-d);}
+  .areas .eyebrow{color:var(--gold-lt);}
+  .spine-wrap{display:grid;grid-template-columns:74px 1fr;gap:18px;}
+  .spine-col{position:relative;}
+  .spine{position:sticky;top:calc(env(safe-area-inset-top,0px) + 18vh);width:74px;}
+  .spine svg{width:100%;height:auto;overflow:visible;}
+  .spine .cord{stroke:rgba(243,238,230,.12);stroke-width:2;}
+  .spine .cord-fill{stroke:var(--gold);stroke-width:2;}
+  .vert .body{fill:var(--espresso-3);stroke:rgba(243,238,230,.22);stroke-width:1;transition:fill .5s var(--ease),stroke .5s;}
+  .vert .wing{fill:#231c15;stroke:rgba(243,238,230,.14);stroke-width:1;transition:fill .5s var(--ease);}
+  .vert .disc{fill:rgba(243,238,230,.12);transition:fill .5s;}
+  .vert.on .body{fill:#6e5532;stroke:var(--gold);}
+  .vert.on .wing{fill:#3e3121;}
+  .vert.cur .body{fill:var(--gold-lt);stroke:var(--gold-lt);}
+  .vert.cur .wing{fill:var(--gold);}
+  .vert.on .disc{fill:rgba(220,192,143,.5);}
+  .area-list{list-style:none;margin:0;padding:0;}
+  .area{min-height:30vh;padding-block:14px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line-d);transition:opacity .5s var(--ease);}
+  .js .area{opacity:.32;}
+  .js .area.cur{opacity:1;}
+  .area .idx{font-size:12px;letter-spacing:.2em;color:var(--gold-lt);font-variant-numeric:tabular-nums;}
+  .area h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,6.2vw,64px);line-height:1.02;letter-spacing:-.03em;margin:8px 0 0;text-wrap:balance;}
+  .area p{margin:10px 0 0;color:var(--mute-d);font-size:15.5px;max-width:42ch;}
+  @media (min-width:900px){ .spine-wrap{grid-template-columns:200px 1fr;gap:60px;} .spine{width:150px;margin-inline:auto;} .area{min-height:38vh;} }
+
+  /* ---------- experiência ---------- */
+  .exp{padding-block:110px 120px;background:var(--bone);color:var(--ink);}
+  .exp-grid{display:grid;gap:16px;}
+  .exp-card{
+    border-radius:28px;padding:30px 26px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;
+    background:#fffdf9;border:1px solid var(--line-l);will-change:transform;
+  }
+  .exp-card .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dk);font-weight:500;}
+  .exp-card h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4.4vw,40px);line-height:1.06;letter-spacing:-.025em;margin:0;}
+  .exp-card.dark{background:var(--espresso);color:var(--bone);border-color:transparent;}
+  .exp-card.dark .k{color:var(--gold-lt);}
+  .exp-card.dark h3 em{color:var(--gold-lt);}
+  .exp-card .globe{width:64px;height:64px;color:var(--gold-lt);}
+  .exp-card .globe .lat{animation:spin 22s linear infinite;transform-origin:32px 32px;}
+  @media (min-width:700px){ .exp-grid{grid-template-columns:1fr 1fr;} }
+  @media (min-width:1100px){ .exp-grid{grid-template-columns:repeat(4,1fr);} .exp-card{min-height:320px;} }
+
+  /* ---------- formação ---------- */
+  .edu{padding-block:20px 120px;background:var(--bone);color:var(--ink);}
+  .edu-list{list-style:none;margin:0;padding:0;}
+  .edu-row{position:relative;display:grid;gap:4px;padding:22px 0;transition:padding .5s var(--ease);}
+  .edu-row .rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-l);transform-origin:left;}
+  .edu-row h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,4.2vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0;transition:color .4s;}
+  .edu-row span{font-size:14.5px;color:var(--mute-l);}
+  .edu-row code{font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;color:var(--gold-dk);font-weight:600;font-variant-numeric:tabular-nums;}
+  .edu-row:hover h3{color:var(--gold-dk);}
+  @media (min-width:900px){
+    .edu-row{grid-template-columns:1.2fr 1fr auto;align-items:baseline;gap:30px;}
+    .edu-row:hover{padding-left:14px;}
+  }
+  .courses{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;}
+  .courses span{border:1px solid var(--line-l);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--ink);background:#fffdf9;}
+  .courses-label{margin-top:56px;font-size:15px;color:var(--mute-l);max-width:52ch;}
+
+  /* ---------- depoimentos ---------- */
+  .reviews{padding-block:120px 110px;background:var(--espresso);}
+  .reviews .eyebrow{color:var(--gold-lt);}
+  .score{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-top:22px;}
+  .score .n{font-family:var(--serif);font-weight:300;font-size:clamp(96px,22vw,220px);line-height:.8;letter-spacing:-.05em;color:var(--gold-lt);}
+  .score .meta{padding-bottom:12px;}
+  .score .stars{color:var(--gold-lt);letter-spacing:5px;font-size:18px;}
+  .score .meta p{margin:6px 0 0;color:var(--mute-d);font-size:15px;}
+  .score .meta a{color:var(--bone);text-underline-offset:4px;}
+  .slider{
+    display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:56px;
+    margin-inline:calc(-1 * var(--gut));padding:6px var(--gut) 10px;scrollbar-width:none;cursor:grab;scroll-padding-inline:var(--gut);
+  }
+  .slider::-webkit-scrollbar{display:none;}
+  .slider.drag{cursor:grabbing;scroll-snap-type:none;}
+  .slider.drag *{pointer-events:none;user-select:none;}
+  .rv{
+    flex:0 0 min(86%,420px);scroll-snap-align:start;border-radius:28px;padding:30px 28px 24px;
+    background:var(--espresso-2);border:1px solid var(--line-d);display:flex;flex-direction:column;gap:26px;
+  }
+  .rv:nth-child(3n+2){background:var(--espresso-3);}
+  .rv blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.38;letter-spacing:-.01em;color:var(--bone);flex:1;}
+  .rv blockquote::before{content:"“";display:block;font-size:64px;line-height:.5;color:var(--gold);margin-bottom:14px;font-style:italic;}
+  .rv footer{display:flex;align-items:center;gap:12px;}
+  .rv .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold-lt);color:var(--espresso);font-weight:600;font-size:15px;flex:none;}
+  .rv footer b{display:block;font-weight:500;font-size:15px;}
+  .rv footer span{font-size:12.5px;color:var(--mute-d);letter-spacing:.04em;}
+  .slider-ui{display:flex;align-items:center;gap:16px;margin-top:22px;}
+  .slider-ui .bar{flex:1;height:1px;background:var(--line-d);position:relative;overflow:hidden;}
+  .slider-ui .bar i{position:absolute;left:0;top:0;bottom:0;width:20%;background:var(--gold-lt);}
+  .slider-ui button{
+    width:48px;height:48px;border-radius:50%;border:1px solid var(--line-d);background:transparent;color:var(--bone);
+    cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s;
+  }
+  .slider-ui button:hover{background:var(--gold-lt);color:var(--espresso);border-color:var(--gold-lt);}
+
+  /* ---------- CTA final ---------- */
+  .final{padding-block:120px 60px;background:var(--bone);color:var(--ink);overflow:hidden;}
+  .final h2{font-family:var(--serif);font-weight:300;font-size:clamp(52px,12vw,150px);line-height:.92;letter-spacing:-.04em;margin:20px 0 0;}
+  .final h2 em{color:var(--gold-dk);}
+  .final-grid{display:grid;gap:50px;align-items:center;}
+  .orb{
+    width:min(260px,64vw);aspect-ratio:1;border-radius:50%;background:var(--espresso);color:var(--bone);
+    display:grid;place-items:center;text-align:center;text-decoration:none;justify-self:start;
+    transition:background .5s var(--ease);position:relative;
+  }
+  .orb:hover{background:var(--gold-dk);}
+  .orb span{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;font-size:16px;}
+  .orb small{font-weight:400;font-size:13px;color:var(--mute-d);}
+  .orb:hover small{color:var(--bone);}
+  .contact{display:grid;gap:0;margin-top:70px;border-top:1px solid var(--line-l);}
+  .contact a{
+    display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;padding:20px 0;
+    border-bottom:1px solid var(--line-l);text-decoration:none;transition:padding .5s var(--ease),color .3s;
+  }
+  .contact a:hover{padding-left:12px;color:var(--gold-dk);}
+  .contact small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute-l);}
+  .contact strong{font-family:var(--serif);font-weight:400;font-size:clamp(20px,3.4vw,30px);letter-spacing:-.015em;}
+  .contact .arr{font-size:20px;}
+  @media (max-width:520px){ .contact a{grid-template-columns:1fr auto;} .contact small{grid-column:1 / -1;} }
+  @media (min-width:900px){ .final-grid{grid-template-columns:1.4fr .6fr;} .orb{justify-self:end;} }
+
+  /* ---------- footer ---------- */
+  .foot{background:var(--espresso);padding-block:60px calc(env(safe-area-inset-bottom,0px) + 30px);overflow:hidden;}
+  .foot .mark{
+    font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.05em;line-height:.85;
+    font-size:clamp(80px,25vw,340px);color:var(--gold-lt);white-space:nowrap;display:flex;
+  }
+  .foot .mark span{display:inline-block;}
+  .foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line-d);font-size:13px;color:var(--mute-d);}
+  .foot .vals{letter-spacing:.22em;text-transform:uppercase;font-size:11.5px;color:var(--gold-lt);}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+    .js .area{opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="mono">GF</div>
+  <div class="bar"><i></i></div>
+  <small>Quiropraxia · Movimento</small>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Principal">
+  <a class="brand" href="#topo"><b>GF</b><span>Gerson Faganelli</span></a>
+  <ul>
+    <li><a href="#metodo">Método</a></li>
+    <li><a href="#areas">Áreas</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+  </ul>
+  <a class="pill magnetic" href="https://wa.me/5511968311497?text=Ol%C3%A1%2C%20Gerson!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar <span aria-hidden="true">→</span></a>
+</nav>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <header class="sec hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow fade">Quiropraxia · Fisioterapia<span class="hide-sm">&nbsp;· São Paulo</span></div>
+        <h1>
+          <span class="line"><span>Da dor</span></span>
+          <span class="line"><span>ao <em>movimento.</em></span></span>
+        </h1>
+        <p class="lede fade">Quiropraxia, fisioterapia e treinamento integrado num só cuidado. Para você viver com <strong>menos dor, mais movimento</strong> e saúde para envelhecer bem.</p>
+        <div class="ctas fade">
+          <a class="btn btn-gold magnetic" href="https://wa.me/5511968311497?text=Ol%C3%A1%2C%20Gerson!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.8-1.2-4.7-4-4.8-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.5.4 0 .1 0 .7-.1 1.3Z"/></svg>
+            Agendar avaliação
+          </a>
+          <a class="btn btn-line" href="#metodo">Conhecer o método <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="frame"><img src="gerson.jpg" alt="Gerson Faganelli em seu consultório, diante da parede de certificados" width="398" height="520"></div>
+        <div class="chip chip-a">
+          <span class="big">5,0</span>
+          <small><i>★★★★★</i><br>211 avaliações no Google</small>
+        </div>
+        <div class="chip chip-b"><small><b>CREFITO 3 · CREF 4</b><br>Fisio + Ed. Física</small></div>
+        <a class="badge magnetic" href="https://wa.me/5511968311497" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+          <svg class="ring" viewBox="0 0 112 112" aria-hidden="true">
+            <defs><path id="circ" d="M56,56 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+            <text font-family="Hanken Grotesk, sans-serif" font-size="10.4" font-weight="600" letter-spacing="2.6" fill="currentColor"><textPath href="#circ">AGENDE SUA AVALIAÇÃO • AGENDE SUA AVALIAÇÃO •</textPath></text>
+          </svg>
+          <svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.8-1.2-4.7-4-4.8-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.5.4 0 .1 0 .7-.1 1.3Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" data-dir="left" aria-hidden="true">
+    <div class="track">
+      <span>Saúde</span><span><em>Movimento</em></span><span>Longevidade</span><span><em>Liberdade</em></span>
+      <span>Saúde</span><span><em>Movimento</em></span><span>Longevidade</span><span><em>Liberdade</em></span>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section class="sec light-sec manifesto">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>Quem sou eu</div>
+      <p class="big" id="manifesto">Você não precisa aceitar limitações. Meu trabalho é entender o corpo humano e, mais importante, entender <em>a sua dor.</em></p>
+      <div class="who" data-reveal>
+        <img src="gerson.jpg" alt="">
+        <div><b>Gerson Faganelli</b><span>Quiropraxista, fisioterapeuta e profissional de educação física</span></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat" data-reveal><div class="n"><span class="count" data-to="13">13</span><sup>+</sup></div><p>anos dedicados às ciências do movimento</p></div>
+        <div class="stat" data-reveal><div class="n"><span class="count" data-to="8">8</span></div><p>formações e especializações na área da saúde</p></div>
+        <div class="stat" data-reveal><div class="n"><span class="count" data-to="5" data-dec="1">5,0</span></div><p>nota média no Google, com estrelas em todas</p></div>
+        <div class="stat" data-reveal><div class="n"><span class="count" data-to="211">211</span></div><p>avaliações de pacientes e alunos</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="sec light-sec method" id="metodo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow" data-reveal>Minha abordagem</div>
+          <h2 style="margin-top:18px"><span class="line"><span>Quatro pilares,</span></span><span class="line"><span><em>um só cuidado.</em></span></span></h2>
+        </div>
+        <p data-reveal>Mais do que tratar dores, meu objetivo é entender você por completo, para devolver qualidade de vida, autonomia e confiança.</p>
+      </div>
+
+      <div class="stack">
+        <article class="card">
+          <div class="top"><span class="tag">Pilar · Escuta</span>
+            <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span></div>
+          <h3>Cuidado <em>humano</em></h3>
+          <p>Escuta ativa, empatia e respeito pela sua história. Cada atendimento começa entendendo quem você é, não só onde dói.</p>
+        </article>
+        <article class="card">
+          <div class="top"><span class="tag">Pilar · Evidência</span>
+            <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/></svg></span></div>
+          <h3>Ciência <em>aplicada</em></h3>
+          <p>Tratamentos baseados em evidências e atualização constante. O que funciona na pesquisa, aplicado ao seu caso.</p>
+        </article>
+        <article class="card">
+          <div class="top"><span class="tag">Pilar · Integração</span>
+            <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="9" cy="10" r="5"/><circle cx="15" cy="10" r="5"/><circle cx="12" cy="15" r="5"/></svg></span></div>
+          <h3>Tratamento <em>integrado</em></h3>
+          <p>Quiropraxia, fisioterapia, exercício terapêutico e terapia manual trabalhando juntos, no mesmo plano.</p>
+        </article>
+        <article class="card">
+          <div class="top"><span class="tag">Pilar · Futuro</span>
+            <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14Z"/><path d="M5 19 13 11"/></svg></span></div>
+          <h3>Foco na <em>longevidade</em></h3>
+          <p>Mais saúde, movimento e qualidade de vida para hoje e para o seu futuro. Envelhecer bem é um treino.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREAS -->
+  <section class="sec areas" id="areas">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow" data-reveal>Áreas de atuação</div>
+          <h2 style="margin-top:18px"><span class="line"><span>Da cervical</span></span><span class="line"><span>à <em>lombar.</em></span></span></h2>
+        </div>
+        <p data-reveal>Role a página e acompanhe a coluna: cada vértebra acende numa das frentes em que eu atuo.</p>
+      </div>
+
+      <div class="spine-wrap">
+        <div class="spine-col">
+          <div class="spine" aria-hidden="true"><svg viewBox="0 0 120 368" xmlns="http://www.w3.org/2000/svg"><line class="cord" x1="60" y1="0" x2="60" y2="368"/><line class="cord-fill" x1="60" y1="0" x2="60" y2="0"/><g class="vert" data-y="22.2"><rect class="wing" x="22.6" y="17.0" width="74.9" height="6.5" rx="3.2"/><rect class="body" x="43.4" y="10.0" width="33.1" height="24.5" rx="7.2"/><ellipse class="disc" cx="60" cy="40.2" rx="13.0" ry="2.3"/></g><g class="vert" data-y="59.1"><rect class="wing" x="20.0" y="53.6" width="80.1" height="6.9" rx="3.5"/><rect class="body" x="42.3" y="46.0" width="35.4" height="26.2" rx="7.7"/><ellipse class="disc" cx="60" cy="78.3" rx="13.9" ry="2.5"/></g><g class="vert" data-y="98.4"><rect class="wing" x="17.4" y="92.8" width="85.3" height="7.4" rx="3.7"/><rect class="body" x="41.1" y="84.5" width="37.7" height="27.9" rx="8.2"/><ellipse class="disc" cx="60" cy="118.9" rx="14.8" ry="2.6"/></g><g class="vert" data-y="140.3"><rect class="wing" x="14.8" y="134.4" width="90.5" height="7.8" rx="3.9"/><rect class="body" x="40.0" y="125.5" width="40.0" height="29.6" rx="8.7"/><ellipse class="disc" cx="60" cy="162.0" rx="15.7" ry="2.8"/></g><g class="vert" data-y="184.6"><rect class="wing" x="12.2" y="178.5" width="95.7" height="8.3" rx="4.1"/><rect class="body" x="38.8" y="169.0" width="42.3" height="31.3" rx="9.2"/><ellipse class="disc" cx="60" cy="207.6" rx="16.6" ry="2.9"/></g><g class="vert" data-y="231.5"><rect class="wing" x="9.6" y="225.1" width="100.9" height="8.7" rx="4.4"/><rect class="body" x="37.7" y="215.0" width="44.6" height="33.0" rx="9.7"/><ellipse class="disc" cx="60" cy="255.7" rx="17.5" ry="3.1"/></g><g class="vert" data-y="280.8"><rect class="wing" x="7.0" y="274.2" width="106.1" height="9.2" rx="4.6"/><rect class="body" x="36.5" y="263.5" width="46.9" height="34.7" rx="10.2"/><ellipse class="disc" cx="60" cy="306.3" rx="18.4" ry="3.3"/></g><g class="vert" data-y="332.7"><rect class="wing" x="4.4" y="325.9" width="111.3" height="9.6" rx="4.8"/><rect class="body" x="35.4" y="314.5" width="49.2" height="36.4" rx="10.7"/></g></svg></div>
+        </div>
+        <ol class="area-list">
+          <li class="area" data-i="0"><span class="idx">01 / 08</span><h3>Dor na coluna</h3><p>Cervical, torácica e lombar, do pescoço travado à dor que não deixa sentar.</p></li>
+          <li class="area" data-i="1"><span class="idx">02 / 08</span><h3>Hérnia de disco e ciatalgia</h3><p>Alívio da dor irradiada e recuperação da mobilidade com segurança.</p></li>
+          <li class="area" data-i="2"><span class="idx">03 / 08</span><h3>Escoliose e postura</h3><p>Alterações biomecânicas avaliadas e tratadas na raiz.</p></li>
+          <li class="area" data-i="3"><span class="idx">04 / 08</span><h3>Dores articulares e musculares</h3><p>Ombro, quadril, joelho e tudo que limita o seu dia.</p></li>
+          <li class="area" data-i="4"><span class="idx">05 / 08</span><h3>Lesões esportivas</h3><p>Do atleta ao praticante de fim de semana, de volta ao jogo.</p></li>
+          <li class="area" data-i="5"><span class="idx">06 / 08</span><h3>Fibromialgia, osteoporose e osteoartrose</h3><p>Cuidado contínuo para condições crônicas, com movimento como remédio.</p></li>
+          <li class="area" data-i="6"><span class="idx">07 / 08</span><h3>Lipedema e saúde da mulher</h3><p>Atendimento atento às fases e necessidades do corpo feminino.</p></li>
+          <li class="area" data-i="7"><span class="idx">08 / 08</span><h3>Reabilitação e prevenção</h3><p>Pós-operatório, retorno ao treino e um corpo preparado para não se machucar de novo.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section class="sec exp">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow" data-reveal>Experiência</div>
+          <h2 style="margin-top:18px"><span class="line"><span>Do hospital</span></span><span class="line"><span>ao <em>mundo.</em></span></span></h2>
+        </div>
+        <p data-reveal>Uma trajetória construída em ambientes clínicos, esportivos e internacionais.</p>
+      </div>
+      <div class="exp-grid">
+        <article class="exp-card"><span class="k">Onde atuei</span><h3>Hospitais, clínicas, clubes esportivos e academias.</h3></article>
+        <article class="exp-card dark"><span class="k">Especialidade</span><h3>Reabilitação <em>ortopédica, pós-operatória</em> e esportiva.</h3></article>
+        <article class="exp-card"><span class="k">Quem atendo</span><h3>Atletas, idosos, gestantes e público em geral.</h3></article>
+        <article class="exp-card dark">
+          <svg class="globe" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="32" cy="32" r="28"/><g class="lat"><ellipse cx="32" cy="32" rx="12" ry="28"/><path d="M32 4v56"/></g><path d="M5 24h54M5 40h54"/></svg>
+          <div><span class="k">Internacional</span><h3 style="margin-top:10px">Experiência em atendimentos <em>internacionais.</em></h3></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section class="sec edu" id="formacao">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow" data-reveal>Formação acadêmica</div>
+          <h2 style="margin-top:18px"><span class="line"><span>Base científica,</span></span><span class="line"><span><em>sempre em dia.</em></span></span></h2>
+        </div>
+        <p data-reveal>Registro ativo nos conselhos de fisioterapia e de educação física.</p>
+      </div>
+      <ul class="edu-list">
+        <li class="edu-row"><i class="rule"></i><h3>Fisioterapeuta</h3><span>FMU</span><code>CREFITO 3 · 379366-F</code></li>
+        <li class="edu-row"><i class="rule"></i><h3>Profissional de Educação Física</h3><span>FMU</span><code>CREF 4 · 130817-G/SP</code></li>
+        <li class="edu-row"><i class="rule"></i><h3>Quiropraxista Clínico e Esportivo</h3><span>Instituto Brasileiro de Quiropraxia</span><code></code></li>
+        <li class="edu-row"><i class="rule"></i><h3>Pós em Quiropraxia Clínica</h3><span>CBQ, Colégio Brasileiro de Quiropraxia e Terapias Manuais</span><code></code></li>
+        <li class="edu-row"><i class="rule"></i><h3>Pós em Traumato-Ortopedia</h3><span>FMU</span><code></code></li>
+        <li class="edu-row"><i class="rule"></i><h3>Massoterapeuta</h3><span>Escola de Massoterapia</span><code></code></li>
+        <li class="edu-row"><i class="rule"></i><h3>Reflexoterapeuta</h3><span>Escola de Massoterapia</span><code></code></li>
+        <li class="edu-row"><i class="rule"></i><h3>Bombeiro Profissional Civil</h3><span>Academia de Bombeiros Arco de Fogo</span><code>AAF · 6393</code></li>
+      </ul>
+      <p class="courses-label" data-reveal>Atualização contínua em cursos e especializações:</p>
+      <div class="courses" data-reveal>
+        <span>Coluna vertebral</span><span>Dor crônica e terapia manual</span><span>Nutrição e treinamento</span>
+        <span>Hormônios no fisiculturismo</span><span>Harmonização e saúde da mulher</span><span>Arbitragem SPFF</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="sec reviews" id="depoimentos">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>O que dizem os pacientes</div>
+      <div class="score">
+        <span class="n"><span class="count" data-to="5" data-dec="1">5,0</span></span>
+        <div class="meta" data-reveal>
+          <div class="stars" aria-label="5 estrelas">★★★★★</div>
+          <p><span class="count" data-to="211">211</span> avaliações na <a href="https://www.google.com/maps/search/Cl%C3%ADnica+Faganelli+R.+Vespasiano+894+Vila+Romana+S%C3%A3o+Paulo" target="_blank" rel="noopener">Clínica Faganelli no Google</a></p>
+        </div>
+      </div>
+
+      <div class="slider" id="slider" tabindex="0" aria-label="Depoimentos — arraste para o lado">
+        <article class="rv"><blockquote>Atendimento excelente! Muito didático, tranquilo e eficiente. Saí literalmente sem dores, com mais mobilidade.</blockquote><footer><span class="av">R</span><div><b>Rainer Thibes</b><span>★★★★★ · Google</span></div></footer></article>
+        <article class="rv"><blockquote>O trabalho do Gerson é completo. A visão dele é holística: observa as questões de forma ampla e, ao mesmo tempo, com propriedade.</blockquote><footer><span class="av">M</span><div><b>Dra. Margibel Oliveira</b><span>★★★★★ · Google</span></div></footer></article>
+        <article class="rv"><blockquote>Após uma cirurgia ligamentar no joelho, optei por seguir todo o meu processo de reabilitação com o Gerson e a equipe da Quiropraxia Faganelli.</blockquote><footer><span class="av">P</span><div><b>Pietro Lucatelli</b><span>★★★★★ · Google</span></div></footer></article>
+        <article class="rv"><blockquote>Um trabalho muito profissional e sério. Cuidado e atenção com a minha condição física em todos os treinos.</blockquote><footer><span class="av">C</span><div><b>Catia Neves</b><span>★★★★★ · Google</span></div></footer></article>
+        <article class="rv"><blockquote>Estava com muitas dores na região lombar e em todo o lado direito das costas e, com a ajuda do Gerson, consegui melhorar.</blockquote><footer><span class="av">L</span><div><b>Luiz Fernando Gonçalves</b><span>★★★★★ · Google</span></div></footer></article>
+      </div>
+      <div class="slider-ui">
+        <button type="button" id="prev" aria-label="Depoimento anterior">←</button>
+        <div class="bar"><i id="sbar"></i></div>
+        <button type="button" id="next" aria-label="Próximo depoimento">→</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee light" data-dir="right" aria-hidden="true">
+    <div class="track">
+      <span>Ciência</span><span><em>Experiência</em></span><span>Compromisso</span><span><em>Resultados</em></span>
+      <span>Ciência</span><span><em>Experiência</em></span><span>Compromisso</span><span><em>Resultados</em></span>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <section class="sec final">
+    <div class="wrap">
+      <div class="final-grid">
+        <div>
+          <div class="eyebrow" data-reveal>Vamos conversar?</div>
+          <h2><span class="line"><span>Volte a se</span></span><span class="line"><span><em>mover bem.</em></span></span></h2>
+        </div>
+        <a class="orb magnetic" href="https://wa.me/5511968311497?text=Ol%C3%A1%2C%20Gerson!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+          <span>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.8-1.2-4.7-4-4.8-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.5.4 0 .1 0 .7-.1 1.3Z"/></svg>
+            Agendar avaliação
+            <small>resposta pelo WhatsApp</small>
+          </span>
+        </a>
+      </div>
+
+      <div class="contact">
+        <a href="https://wa.me/5511968311497" target="_blank" rel="noopener"><small>WhatsApp</small><strong>(11) 96831-1497</strong><span class="arr" aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/gersonfaganelli.oficial/" target="_blank" rel="noopener"><small>Instagram</small><strong>@gersonfaganelli.oficial</strong><span class="arr" aria-hidden="true">↗</span></a>
+        <a href="https://www.google.com/maps/search/Cl%C3%ADnica+Faganelli+R.+Vespasiano+894+Vila+Romana+S%C3%A3o+Paulo" target="_blank" rel="noopener"><small>Endereço</small><strong>Rua Vespasiano, 894 · Vila Romana, SP</strong><span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sec foot">
+  <div class="wrap">
+    <div class="mark" aria-label="Faganelli"><span>F</span><span>a</span><span>g</span><span>a</span><span>n</span><span>e</span><span>l</span><span>l</span><span>i</span></div>
+    <div class="row">
+      <span class="vals">Ciência · Experiência · Compromisso · Resultados</span>
+      <span>Quiropraxia &amp; Treinamento Integrado · São Paulo, SP</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loader = document.getElementById('loader');
+  function killLoader(){ if(loader && loader.parentNode){ loader.parentNode.removeChild(loader); } }
+  setTimeout(killLoader, 3000);
+
+  /* ---- coluna: vértebra acende com a área em foco (funciona sem GSAP) ---- */
+  var areas = [].slice.call(document.querySelectorAll('.area'));
+  var verts = [].slice.call(document.querySelectorAll('.vert'));
+  var cordFill = document.querySelector('.cord-fill');
+  function setArea(i){
+    areas.forEach(function(a,k){ a.classList.toggle('cur', k===i); });
+    verts.forEach(function(v,k){ v.classList.toggle('on', k<=i); v.classList.toggle('cur', k===i); });
+    if(cordFill){ var t = verts[i] ? +verts[i].dataset.y : 0; cordFill.setAttribute('y2', t); }
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ setArea(+e.target.dataset.i); } });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    areas.forEach(function(a){ io.observe(a); });
+  }
+  setArea(0);
+
+  /* ---- slider de depoimentos: arrastar + setas + barra ---- */
+  var s = document.getElementById('slider'), bar = document.getElementById('sbar');
+  function upd(){ var max = s.scrollWidth - s.clientWidth; var p = max>0 ? s.scrollLeft/max : 0; bar.style.width = (20 + p*80) + '%'; }
+  s.addEventListener('scroll', upd, {passive:true}); upd();
+  function step(d){ var c = s.querySelector('.rv'); s.scrollBy({left: d*(c.offsetWidth+16), behavior: reduce?'auto':'smooth'}); }
+  document.getElementById('prev').onclick = function(){ step(-1); };
+  document.getElementById('next').onclick = function(){ step(1); };
+  var down=false, sx=0, sl=0, moved=false;
+  s.addEventListener('pointerdown', function(e){ if(e.pointerType!=='mouse') return; down=true; moved=false; sx=e.clientX; sl=s.scrollLeft; });
+  window.addEventListener('pointermove', function(e){ if(!down) return; var dx=e.clientX-sx; if(Math.abs(dx)>4){ moved=true; s.classList.add('drag'); } s.scrollLeft = sl - dx; });
+  window.addEventListener('pointerup', function(){ if(!down) return; down=false; s.classList.remove('drag'); });
+
+  if(!window.gsap || !window.ScrollTrigger || reduce){ killLoader(); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---- intro ---- */
+  var heroLines = gsap.utils.toArray('.hero h1 .line > span');
+  var tl = gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.set(heroLines,{yPercent:115})
+    .set('.hero .fade',{y:26,opacity:0})
+    .set('.hero .frame',{clipPath:'inset(100% 0% 0% 0%)'})
+    .set('.hero .chip, .hero .badge',{scale:.6,opacity:0})
+    .to('#loader .bar i',{scaleX:1,duration:.9,ease:'power2.inOut'})
+    .to('#loader',{yPercent:-100,duration:1,ease:'expo.inOut'})
+    .add(killLoader)
+    .to(heroLines,{yPercent:0,duration:1.3,stagger:.1},'-=.45')
+    .to('.hero .frame',{clipPath:'inset(0% 0% 0% 0%)',duration:1.5},'<.05')
+    .to('.hero .fade',{y:0,opacity:1,duration:1,stagger:.08,ease:'power3.out'},'<.2')
+    .to('.hero .chip, .hero .badge',{scale:1,opacity:1,duration:1,stagger:.12,ease:'back.out(1.6)'},'<.3');
+
+  /* ---- progresso + nav ---- */
+  gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+  var nav = document.querySelector('.nav');
+  ScrollTrigger.create({start:'top -120',end:'max',onUpdate:function(self){ nav.classList.toggle('hide', self.direction===1); }});
+
+  /* ---- parallax foto + chips ---- */
+  gsap.to('.hero .frame img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.chip-a',{y:-50,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.chip-b',{y:-90,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* ---- marquees com velocidade do scroll ---- */
+  gsap.utils.toArray('.marquee').forEach(function(m){
+    var track = m.querySelector('.track'), dir = m.dataset.dir==='right' ? 1 : -1, x = 0, boost = 0;
+    ScrollTrigger.create({trigger:m,start:'top bottom',end:'bottom top',onUpdate:function(self){ boost = Math.min(Math.abs(self.getVelocity())/140, 14); }});
+    gsap.ticker.add(function(){
+      var w = track.scrollWidth/2; if(!w) return;
+      x += dir*(0.7 + boost); boost *= 0.93;
+      if(x <= -w) x += w; if(x > 0) x -= w;
+      track.style.transform = 'translate3d('+x+'px,0,0) skewX('+(-dir*boost*0.5)+'deg)';
+    });
+  });
+
+  /* ---- títulos em linhas ---- */
+  gsap.utils.toArray('h2').forEach(function(h){
+    var ls = h.querySelectorAll('.line > span'); if(!ls.length) return;
+    gsap.from(ls,{yPercent:115,duration:1.3,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+  });
+
+  /* ---- reveals ---- */
+  gsap.utils.toArray('[data-reveal]').forEach(function(el){
+    gsap.from(el,{y:36,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+  });
+
+  /* ---- manifesto: palavras acendem com o scroll ---- */
+  var man = document.getElementById('manifesto');
+  (function split(node){
+    [].slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t) return;
+          if(/^\s+$/.test(t)){ frag.appendChild(document.createTextNode(t)); }
+          else { var sp = document.createElement('span'); sp.className='w'; sp.textContent=t; frag.appendChild(sp); }
+        });
+        n.parentNode.replaceChild(frag, n);
+      } else if(n.nodeType===1){ split(n); }
+    });
+  })(man);
+  gsap.fromTo(man.querySelectorAll('.w'),{opacity:.16},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:man,start:'top 82%',end:'bottom 42%',scrub:true}});
+
+  /* ---- contadores ---- */
+  gsap.utils.toArray('.count').forEach(function(el){
+    var to = +el.dataset.to, dec = +(el.dataset.dec||0), o = {v:0};
+    ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:function(){
+      gsap.fromTo(o,{v:0},{v:to,duration:2,ease:'power3.out',onUpdate:function(){
+        el.textContent = o.v.toFixed(dec).replace('.',',');
+      }});
+    }});
+  });
+
+  /* ---- cards empilhados: o de baixo recua ---- */
+  var cards = gsap.utils.toArray('.card');
+  cards.forEach(function(c,i){
+    var next = cards[i+1]; if(!next) return;
+    gsap.to(c,{scale:.94,filter:'brightness(.9)',ease:'none',scrollTrigger:{trigger:next,start:'top 85%',end:'top 25%',scrub:true}});
+  });
+
+  /* ---- experiência: cartas em leque que se alinham ---- */
+  gsap.utils.toArray('.exp-card').forEach(function(c,i){
+    gsap.fromTo(c,{rotate:(i%2? 7 : -7),y:90,opacity:.4},{rotate:0,y:0,opacity:1,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'top 62%',scrub:true}});
+  });
+
+  /* ---- formação: régua desenha ---- */
+  gsap.utils.toArray('.edu-row').forEach(function(r){
+    gsap.from(r.querySelector('.rule'),{scaleX:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 92%',once:true}});
+    gsap.from(r.querySelectorAll('h3,span,code'),{y:20,opacity:0,duration:1,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 92%',once:true}});
+  });
+
+  /* ---- depoimentos entram em cascata ---- */
+  gsap.from('.rv',{x:120,opacity:0,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'#slider',start:'top 85%',once:true}});
+
+  /* ---- assinatura do rodapé ---- */
+  gsap.from('.foot .mark span',{yPercent:100,opacity:0,duration:1.2,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:'.foot',start:'top 85%',once:true}});
+
+  /* ---- cursor + botões magnéticos (só mouse) ---- */
+  if(window.matchMedia('(pointer:fine)').matches){
+    document.body.classList.add('has-cursor');
+    var cur = document.querySelector('.cursor');
+    var qx = gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}), qy = gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
+    window.addEventListener('pointermove', function(e){ qx(e.clientX); qy(e.clientY); });
+    document.querySelectorAll('a,button,.slider').forEach(function(el){
+      el.addEventListener('pointerenter', function(){ cur.classList.add('big'); });
+      el.addEventListener('pointerleave', function(){ cur.classList.remove('big'); });
+    });
+    document.querySelectorAll('.magnetic').forEach(function(el){
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX - r.left - r.width/2)*.28, y:(e.clientY - r.top - r.height/2)*.28, duration:.5, ease:'power3.out'});
+      });
+      el.addEventListener('pointerleave', function(){ gsap.to(el,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'}); });
+    });
+  }
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
